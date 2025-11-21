@@ -1,0 +1,117 @@
+﻿@model List<CMCS.Controllers.ClaimViewModel>
+@{
+    ViewData["Title"] = "Lecturer Dashboard";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Lecturer Dashboard</h2>
+        <span class="text-muted">Welcome, @Context.Session.GetString("UserName")!</span>
+    </div>
+
+    <!-- Success Message -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <!-- Quick Actions Card -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="h5 font-weight-bold text-primary text-uppercase mb-1">
+                                Submit a New Claim
+                            </div>
+                            <p class="mt-2 mb-0">Click the button to start your monthly claim submission.</p>
+                        </div>
+                        <div class="col-auto">
+                            <a href="/Claims/Create" class="btn btn-success btn-circle btn-lg">
+                                <i class="fas fa-plus"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Claims History Card -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+            <h6 class="m-0 font-weight-bold text-primary">Your Claim History</h6>
+            <span class="badge bg-info">@Model.Count claims</span>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Month/Year</th>
+                            <th>Hours</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Submitted</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Any())
+                        {
+                            foreach (var claim in Model)
+                            {
+                                <tr>
+                                    <td>@System.Globalization.DateTimeFormatInfo.CurrentInfo.GetMonthName(claim.Month) @claim.Year</td>
+                                    <td>@claim.TotalHours</td>
+                                    <td>R @claim.TotalAmount.ToString("N2")</td>
+                                    <td>
+                                        @if (claim.Status == "Submitted")
+                                        {
+                                            <span class="badge bg-warning">@claim.Status</span>
+                                        }
+                                        else if (claim.Status == "Approved")
+                                        {
+                                            <span class="badge bg-success">@claim.Status</span>
+                                        }
+                                        else if (claim.Status == "Rejected")
+                                        {
+                                            <span class="badge bg-danger">@claim.Status</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">@claim.Status</span>
+                                        }
+                                    </td>
+                                    <td>@claim.SubmissionDate.ToString("dd MMM yyyy")</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-info">View</button>
+                                        @if (claim.Status == "Submitted")
+                                        {
+                                            <button class="btn btn-sm btn-outline-warning">Edit</button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">
+                                    No claims submitted yet. <a href="/Claims/Create">Submit your first claim</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/Home/Index" class="btn btn-outline-primary">Logout</a>
+    </div>
+</div>

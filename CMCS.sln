@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CMCS", "CMCS\CMCS.csproj", "{3CE00D5A-086D-47BA-A41F-1B9AA47DEAE6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CMCS.Tests", "CMCS.Tests\CMCS.Tests.csproj", "{44066FC7-F31F-489B-9FFB-5A888BEA3BD3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3CE00D5A-086D-47BA-A41F-1B9AA47DEAE6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3CE00D5A-086D-47BA-A41F-1B9AA47DEAE6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3CE00D5A-086D-47BA-A41F-1B9AA47DEAE6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3CE00D5A-086D-47BA-A41F-1B9AA47DEAE6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{44066FC7-F31F-489B-9FFB-5A888BEA3BD3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{44066FC7-F31F-489B-9FFB-5A888BEA3BD3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{44066FC7-F31F-489B-9FFB-5A888BEA3BD3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{44066FC7-F31F-489B-9FFB-5A888BEA3BD3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4333F3CE-27B9-4966-9C18-137AECFBA451}
+	EndGlobalSection
+EndGlobal
